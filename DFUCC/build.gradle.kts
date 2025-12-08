@@ -18,6 +18,8 @@ dependencies {
 }
 
 java {
+    withSourcesJar()
+    withJavadocJar()
     toolchain.languageVersion = JavaLanguageVersion.of(17)
 }
 
@@ -25,4 +27,9 @@ tasks {
     named<Test>("test") {
         useJUnitPlatform()
     }
+
+    val codegen by registering
+    named("compileJava") { dependsOn(codegen) }
+    named("sourcesJar") { dependsOn(codegen) }
+    named("javadocJar") { dependsOn(codegen) }
 }
