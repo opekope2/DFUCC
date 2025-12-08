@@ -4,9 +4,15 @@ plugins {
 
 repositories {
     mavenCentral()
+    exclusiveContent {
+        forRepository { maven("https://libraries.minecraft.net") { name = "Mojang" } }
+        filter { includeGroup("com.mojang") }
+    }
 }
 
 dependencies {
+    api(libs.datafizerupper)
+
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform.launcher)
 }

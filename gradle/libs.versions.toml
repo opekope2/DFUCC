@@ -1,6 +1,8 @@
 [versions]
+datafixerupper = "8.0.16"
 junit-jupiter = "5.12.1"
 
 [libraries]
+datafizerupper = { group = "com.mojang", name = "datafixerupper", version.ref = "datafixerupper" }
 junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit-jupiter" }
 junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher" }
