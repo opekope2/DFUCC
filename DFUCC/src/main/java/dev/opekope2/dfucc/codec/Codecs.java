@@ -125,7 +125,7 @@ public class Codecs implements Keyable {
     /**
      * {@return the keys registered in this registry}
      */
-    public Set<String> getKeys() {
+    public Set<String> keys() {
         return keyToEntry.keySet();
     }
 
@@ -147,7 +147,7 @@ public class Codecs implements Keyable {
      * Gets the codec type associated with the given key in this registry or {@code null}, if it's not registered.
      */
     public TypedCodec.Type<?> get(String key) {
-        return keyToEntry.get(key);
+        return keyToEntry.get(key).wrapped;
     }
 
     /**
