@@ -139,8 +139,8 @@ public class Codecs implements Keyable {
     /**
      * {@return if the given codec type is registered in this registry}
      */
-    public boolean contains(TypedCodec.Type<?> value) {
-        return typeToEntry.containsKey(value);
+    public boolean contains(TypedCodec.Type<?> type) {
+        return typeToEntry.containsKey(type);
     }
 
     /**
@@ -161,7 +161,7 @@ public class Codecs implements Keyable {
             if (typeToEntry.containsKey(type))
                 throw new IllegalArgumentException("Codec type is already registered: " + type);
 
-            Entry<?> entry = new Entry<>(key, type);
+            var entry = new Entry<>(key, type);
             keyToEntry.put(key, entry);
             typeToEntry.put(type, entry);
         }
