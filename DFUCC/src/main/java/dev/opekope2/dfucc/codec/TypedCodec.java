@@ -58,6 +58,11 @@ public interface TypedCodec<A> extends Codec<A> {
      */
     interface Type<T extends TypedCodec<?>> {
         /**
+         * A codec type that cannot be encoded or decoded.
+         */
+        Type<TypedCodec<?>> NOTHING = NothingMapCodec.TYPE;
+
+        /**
          * Gets a {@link MapCodec} of {@link T} for a codec type registry.
          */
         MapCodec<T> getCodec(Codecs codecs);

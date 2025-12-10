@@ -37,6 +37,10 @@ public class Codecs implements Keyable {
      * @see #Codecs(Codecs)
      */
     public static final Codecs STANDARD = new Codecs() {
+        {
+            super.register("nothing", TypedCodec.Type.NOTHING);
+        }
+
         @Override
         public void register(String key, TypedCodec.Type<?> type) {
             throw new UnsupportedOperationException("Standard codecs cannot be registered");
