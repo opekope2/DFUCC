@@ -20,14 +20,14 @@ public interface TypedCodec<A> extends Codec<A> {
     Type<?> getType();
 
     /**
-     * Creates a {@link TypedCodec} that delegates encode and decode to the wrapped codec.
-     * Type {@link #getType() type} of the created {@link TypedCodec} can only encode and decode the wrapped codec instance.
+     * Creates a {@link TypedCodec} that delegates encode and decode to the given codec.
+     * Type {@link #getType() type} of the returned {@link TypedCodec} is created using a {@link MapCodec#unit(Object) unit MapCodec} of itself.
      *
-     * @param wrapped The codec to wrap with {@link TypedCodec}
-     * @return {@code wrapped} itself if it is a {@link TypedCodec}. Otherwise, a new {@link TypedCodec} instance
+     * @param delegate The codec to wrap with {@link TypedCodec}
+     * @return {@code delegate} itself if it is a {@link TypedCodec}, or a new {@link TypedCodec} instance otherwise
      */
-    static <A> TypedCodec<A> of(Codec<A> wrapped) {
-        return wrapped instanceof TypedCodec<A> typedCodec ? typedCodec : new TypedCodec<>() {
+    static <A> TypedCodec<A> unit(Codec<A> delegate) {
+        return delegate instanceof TypedCodec<A> typedCodec ? typedCodec : new TypedCodec<>() {
             private final Supplier<Type<?>> type = Suppliers.memoize(() -> Type.of(MapCodec.unit(this)));
 
             @Override
@@ -37,17 +37,17 @@ public interface TypedCodec<A> extends Codec<A> {
 
             @Override
             public <T> DataResult<Pair<A, T>> decode(DynamicOps<T> ops, T input) {
-                return wrapped.decode(ops, input);
+                return delegate.decode(ops, input);
             }
 
             @Override
             public <T> DataResult<T> encode(A input, DynamicOps<T> ops, T prefix) {
-                return wrapped.encode(input, ops, prefix);
+                return delegate.encode(input, ops, prefix);
             }
 
             @Override
             public String toString() {
-                return wrapped.toString();
+                return delegate.toString();
             }
         };
     }

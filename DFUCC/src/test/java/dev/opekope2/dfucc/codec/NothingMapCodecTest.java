@@ -34,7 +34,7 @@ class NothingMapCodecTest {
 
     @Test
     void NothingMapCodec_encode_isError() {
-        var instance = TypedCodec.of(Codec.EMPTY.codec());
+        var instance = TypedCodec.unit(Codec.EMPTY.codec());
         var codec = NothingMapCodec.TYPE.getCodec(Codecs.STANDARD);
         var ops = JsonOps.INSTANCE;
 

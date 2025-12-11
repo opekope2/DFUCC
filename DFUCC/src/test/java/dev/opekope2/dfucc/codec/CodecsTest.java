@@ -22,7 +22,7 @@ class CodecsTest {
     @Test
     void Codecs_Empty_cannotRegister() {
         var codecs = Codecs.EMPTY;
-        var type = TypedCodec.of(Codec.EMPTY.codec()).getType();
+        var type = TypedCodec.unit(Codec.EMPTY.codec()).getType();
 
         Executable register = () -> codecs.register("unit", type);
 
@@ -32,7 +32,7 @@ class CodecsTest {
     @Test
     void Codecs_Standard_cannotRegister() {
         var codecs = Codecs.STANDARD;
-        var type = TypedCodec.of(Codec.EMPTY.codec()).getType();
+        var type = TypedCodec.unit(Codec.EMPTY.codec()).getType();
 
         Executable register = () -> codecs.register("unit", type);
 
@@ -43,7 +43,7 @@ class CodecsTest {
     void Codecs_register_isSuccessful() {
         var codecs = new Codecs();
         var key = "unit";
-        var type = TypedCodec.of(Codec.EMPTY.codec()).getType();
+        var type = TypedCodec.unit(Codec.EMPTY.codec()).getType();
 
         codecs.register(key, type);
 
@@ -57,8 +57,8 @@ class CodecsTest {
         var codecs = new Codecs();
         var key1 = "type1";
         var key2 = "type2";
-        var type1 = TypedCodec.of(Codec.INT).getType();
-        var type2 = TypedCodec.of(Codec.STRING).getType();
+        var type1 = TypedCodec.unit(Codec.INT).getType();
+        var type2 = TypedCodec.unit(Codec.STRING).getType();
 
         codecs.register(key1, type1);
         codecs.register(key2, type2);
@@ -73,8 +73,8 @@ class CodecsTest {
         var key1 = "type1";
         var key2 = "type2";
         var expectedKeys = Set.of(key1, key2);
-        var type1 = TypedCodec.of(Codec.INT).getType();
-        var type2 = TypedCodec.of(Codec.STRING).getType();
+        var type1 = TypedCodec.unit(Codec.INT).getType();
+        var type2 = TypedCodec.unit(Codec.STRING).getType();
 
         codecs.register(key1, type1);
         codecs.register(key2, type2);
@@ -91,8 +91,8 @@ class CodecsTest {
         var codecs = new Codecs();
         var key1 = "type1";
         var key2 = "type2";
-        var type1 = TypedCodec.of(Codec.INT).getType();
-        var type2 = TypedCodec.of(Codec.STRING).getType();
+        var type1 = TypedCodec.unit(Codec.INT).getType();
+        var type2 = TypedCodec.unit(Codec.STRING).getType();
 
         Executable register11 = () -> codecs.register(key1, type1);
         Executable register12 = () -> codecs.register(key1, type2);
