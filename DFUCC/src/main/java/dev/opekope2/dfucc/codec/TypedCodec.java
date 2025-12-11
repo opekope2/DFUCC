@@ -24,9 +24,10 @@ public interface TypedCodec<A> extends Codec<A> {
      * Type {@link #getType() type} of the created {@link TypedCodec} can only encode and decode the wrapped codec instance.
      *
      * @param wrapped The codec to wrap with {@link TypedCodec}
+     * @return {@code wrapped} itself if it is a {@link TypedCodec}. Otherwise, a new {@link TypedCodec} instance
      */
     static <A> TypedCodec<A> of(Codec<A> wrapped) {
-        return new TypedCodec<>() {
+        return wrapped instanceof TypedCodec<A> typedCodec ? typedCodec : new TypedCodec<>() {
             private final Supplier<Type<?>> type = Suppliers.memoize(() -> Type.of(MapCodec.unit(this)));
 
             @Override
